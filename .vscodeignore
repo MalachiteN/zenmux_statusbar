@@ -1,4 +1,7 @@
 doc/
 zenmux-doc/
 src/
+assets/PAYG.png
+assets/Plan.png
+assets/Settings.png
 tsconfig.json

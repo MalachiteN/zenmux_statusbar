@@ -13,6 +13,8 @@
   "engines": {
     "vscode": "^1.108.0"
   },
+  "icon": "assets/logo.png",
+  "license": "Apache-2.0",
   "categories": [
     "Other"
   ],
