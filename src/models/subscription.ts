@@ -163,14 +163,14 @@ export class SubscriptionModel {
         // 月度配额（如果存在）
         if (this.data!.quotaMonthly) {
             lines.push('');
-            lines.push('**Monthly Limit**');
+            lines.push('Monthly Limit');
             lines.push(`- Max Flows: ${this.data!.quotaMonthly.maxFlows}`);
             lines.push(`- Max Value: $${this.data!.quotaMonthly.maxValueUsd.toFixed(2)}`);
         }
 
         if (this.hasError()) {
             lines.push('');
-            lines.push(`$(warning) Error: ${this.lastError}`);
+            lines.push(`Error: ${this.lastError}`);
         }
 
         return lines.join('\n');

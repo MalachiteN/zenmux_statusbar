@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 
 /**
  * 刷新按钮状态栏项
- * 显示条件: zenmux.enableManualRefresh === true
+ * 显示条件: zenmux_statusbar.enableManualRefresh === true
  */
 export class RefreshStatusBarItem {
     private item: vscode.StatusBarItem;
@@ -13,18 +13,18 @@ export class RefreshStatusBarItem {
         this.onRefreshCallback = onRefresh;
         
         // 创建状态栏项，使用配置的对齐方式
-        // 优先级设为 1000，远离常见范围，确保与其他 ZenMux 项连在一起
+        // 优先级设为 1000，远离常见范围，确保与其他 zenmux_statusbar 项连在一起
         this.item = vscode.window.createStatusBarItem(
             alignment,
             1000
         );
         
         this.item.text = '$(sync)';
-        this.item.tooltip = '刷新 ZenMux 数据';
-        this.item.command = 'zenmux.refresh';
+        this.item.tooltip = '刷新 zenmux_statusbar 数据';
+        this.item.command = 'zenmux_statusbar.refresh';
         
         // 注册命令
-        this.commandDisposable = vscode.commands.registerCommand('zenmux.refresh', () => {
+        this.commandDisposable = vscode.commands.registerCommand('zenmux_statusbar.refresh', () => {
             this.onRefreshCallback();
         });
     }

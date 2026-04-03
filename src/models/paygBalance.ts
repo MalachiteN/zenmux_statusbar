@@ -135,7 +135,7 @@ export class PaygBalanceModel {
 
         if (this.hasError()) {
             lines.push('');
-            lines.push(`$(warning) Error: ${this.lastError}`);
+            lines.push(`Error: ${this.lastError}`);
         }
 
         return lines.join('\n');

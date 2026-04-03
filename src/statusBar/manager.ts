@@ -7,7 +7,9 @@ import { PlanStatusBarItem } from './planItem';
 
 /**
  * 状态栏管理器
- * 管理三个状态栏项的生命周期、配置变更和自动刷新
+ * 管理状态栏项的生命周期、配置变更和自动刷新
+ * 
+ * 包含：刷新按钮、PAYG 余额、Plan 用量（5h 和 7d 两个独立项）
  */
 export class StatusBarManager {
     private refreshItem: RefreshStatusBarItem;
@@ -60,7 +62,7 @@ export class StatusBarManager {
      * 刷新所有数据
      */
     async refreshData(): Promise<void> {
-        const config = vscode.workspace.getConfiguration('zenmux');
+        const config = vscode.workspace.getConfiguration('zenmux_statusbar');
         const apiKey = config.get<string>('apiKey', '');
 
         // 未配置 API Key 时静默处理
@@ -112,13 +114,13 @@ export class StatusBarManager {
      */
     private handleConfigChange(event: vscode.ConfigurationChangeEvent): void {
         const affectedKeys = [
-            'zenmux.enableManualRefresh',
-            'zenmux.showPaygBalance',
-            'zenmux.showSubscriptionUsage',
-            'zenmux.statusBarAlignment',
-            'zenmux.autoRefreshInterval',
-            'zenmux.apiKey',
-            'zenmux.apiBaseUrl'
+            'zenmux_statusbar.enableManualRefresh',
+            'zenmux_statusbar.showPaygBalance',
+            'zenmux_statusbar.showSubscriptionUsage',
+            'zenmux_statusbar.statusBarAlignment',
+            'zenmux_statusbar.autoRefreshInterval',
+            'zenmux_statusbar.apiKey',
+            'zenmux_statusbar.apiBaseUrl'
         ];
 
         const isAffected = affectedKeys.some(key => event.affectsConfiguration(key));
@@ -131,15 +133,15 @@ export class StatusBarManager {
         this.updateVisibilityFromConfig();
 
         // 如果自动刷新间隔或 API 配置变更，重启定时器
-        if (event.affectsConfiguration('zenmux.autoRefreshInterval') ||
-            event.affectsConfiguration('zenmux.apiKey') ||
-            event.affectsConfiguration('zenmux.apiBaseUrl')) {
+        if (event.affectsConfiguration('zenmux_statusbar.autoRefreshInterval') ||
+            event.affectsConfiguration('zenmux_statusbar.apiKey') ||
+            event.affectsConfiguration('zenmux_statusbar.apiBaseUrl')) {
             this.startAutoRefresh();
         }
 
         // 如果 API 配置变更，立即刷新数据
-        if (event.affectsConfiguration('zenmux.apiKey') ||
-            event.affectsConfiguration('zenmux.apiBaseUrl')) {
+        if (event.affectsConfiguration('zenmux_statusbar.apiKey') ||
+            event.affectsConfiguration('zenmux_statusbar.apiBaseUrl')) {
             this.refreshData();
         }
     }
@@ -148,7 +150,7 @@ export class StatusBarManager {
      * 根据当前配置更新各状态栏项的显示状态
      */
     private updateVisibilityFromConfig(): void {
-        const config = vscode.workspace.getConfiguration('zenmux');
+        const config = vscode.workspace.getConfiguration('zenmux_statusbar');
 
         const enableManualRefresh = config.get<boolean>('enableManualRefresh', true);
         const showPaygBalance = config.get<boolean>('showPaygBalance', true);
@@ -166,7 +168,7 @@ export class StatusBarManager {
         // 清除现有定时器
         this.stopAutoRefresh();
 
-        const config = vscode.workspace.getConfiguration('zenmux');
+        const config = vscode.workspace.getConfiguration('zenmux_statusbar');
         const interval = config.get<number>('autoRefreshInterval', 60);
         const apiKey = config.get<string>('apiKey', '');
 

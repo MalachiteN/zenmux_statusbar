@@ -5,7 +5,7 @@ import { PaygBalanceModel } from '../models/paygBalance';
 /**
  * PAYG 余额状态栏项
  * 格式: PAYG: $[余额] (4位小数)
- * 显示条件: zenmux.showPaygBalance === true
+ * 显示条件: zenmux_statusbar.showPaygBalance === true
  */
 export class PaygStatusBarItem {
     private item: vscode.StatusBarItem;
@@ -24,11 +24,43 @@ export class PaygStatusBarItem {
     }
 
     /**
+     * 根据余额获取背景色
+     * ≥ $10: 绿色 (testing.iconPassed)
+     * $5 - $10: 蓝色 (charts.blue)
+     * $2 - $5: 黄色 (statusBarItem.warningBackground)
+     * < $2: 红色 (statusBarItem.errorBackground)
+     */
+    private getBackgroundColor(balance: number): vscode.ThemeColor | undefined {
+        if (balance >= 5) {
+            // ≥ $5: 无色
+            return undefined;
+        } else if (balance >= 2) {
+            // $2 - $5: 黄色警告
+            return new vscode.ThemeColor('statusBarItem.warningBackground');
+        } else {
+            // < $2: 红色错误
+            return new vscode.ThemeColor('statusBarItem.errorBackground');
+        }
+    }
+
+    /**
      * 更新显示内容
      */
     private updateDisplay(): void {
+        // 获取颜色开关配置
+        const config = vscode.workspace.getConfiguration('zenmux_statusbar');
+        const enableColors = config.get<boolean>('enableUsageColors', true);
+
         this.item.text = this.model.getStatusBarText();
         this.item.tooltip = this.getTooltip();
+
+        // 根据配置和数据设置背景色
+        const data = this.model.getData();
+        if (enableColors && data) {
+            this.item.backgroundColor = this.getBackgroundColor(data.totalCredits);
+        } else {
+            this.item.backgroundColor = undefined;
+        }
     }
 
     /**

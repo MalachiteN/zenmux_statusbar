@@ -3,9 +3,14 @@
   "displayName": "ZenMux Status Bar",
   "description": "Display ZenMux subscription usage and PAYG balance in VSCode status bar",
   "version": "1.0.0",
-  "publisher": "zenmux",
+  "author": {
+        "name": "Malachite",
+        "email": "malachiten@outlook.com",
+        "url": "https://github.com/MalachiteN"
+    },
+  "publisher": "Malachite",
   "engines": {
-    "vscode": ">=1.108.0"
+    "vscode": "^1.108.0"
   },
   "categories": [
     "Other"
@@ -27,37 +32,37 @@
     "configuration": {
       "title": "ZenMux Status Bar",
       "properties": {
-        "zenmux.apiBaseUrl": {
+        "zenmux_statusbar.apiBaseUrl": {
           "type": "string",
           "default": "https://zenmux.ai",
           "description": "API base URL for ZenMux services"
         },
-        "zenmux.apiKey": {
+        "zenmux_statusbar.apiKey": {
           "type": "string",
           "default": "",
           "description": "Management API Key for authentication"
         },
-        "zenmux.enableManualRefresh": {
+        "zenmux_statusbar.enableManualRefresh": {
           "type": "boolean",
           "default": true,
           "description": "Show manual refresh button in status bar"
         },
-        "zenmux.showPaygBalance": {
+        "zenmux_statusbar.showPaygBalance": {
           "type": "boolean",
           "default": true,
           "description": "Display PAYG balance in status bar"
         },
-        "zenmux.showSubscriptionUsage": {
+        "zenmux_statusbar.showSubscriptionUsage": {
           "type": "boolean",
           "default": true,
           "description": "Display subscription usage in status bar"
         },
-        "zenmux.autoRefreshInterval": {
+        "zenmux_statusbar.autoRefreshInterval": {
           "type": "number",
-          "default": 60,
+          "default": 30,
           "description": "Auto refresh interval in seconds (0 or negative for manual only)"
         },
-        "zenmux.statusBarAlignment": {
+        "zenmux_statusbar.statusBarAlignment": {
           "type": "string",
           "default": "right",
           "enum": [
@@ -65,6 +70,11 @@
             "right"
           ],
           "description": "Status bar alignment position"
+        },
+        "zenmux_statusbar.enableUsageColors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable color-coded background for usage and balance indicators"
         }
       }
     }

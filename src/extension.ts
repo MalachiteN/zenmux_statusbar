@@ -18,7 +18,7 @@ function getConfiguration(): {
 	showPaygBalance: boolean;
 	showSubscriptionUsage: boolean;
 } {
-	const config = vscode.workspace.getConfiguration('zenmux');
+	const config = vscode.workspace.getConfiguration('zenmux_statusbar');
 
 	const alignment = config.get<string>('statusBarAlignment', 'right');
 	const statusBarAlignment = alignment === 'left'
@@ -102,6 +102,9 @@ async function initializeExtension(context: vscode.ExtensionContext): Promise<vo
 	// 初始化状态栏项
 	statusBarManager.initialize();
 
+	// 插件激活时立即刷新数据
+	await statusBarManager.refreshData();
+
 	// 启动自动刷新
 	startAutoRefresh(config.autoRefreshInterval);
 }
@@ -116,7 +119,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	// 监听配置变化
 	const configChangeDisposable = vscode.workspace.onDidChangeConfiguration(
 		async (event: vscode.ConfigurationChangeEvent) => {
-			if (!event.affectsConfiguration('zenmux')) {
+			if (!event.affectsConfiguration('zenmux_statusbar')) {
 				return;
 			}
 
