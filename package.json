@@ -1,0 +1,72 @@
+{
+  "name": "zenmux-statusbar",
+  "displayName": "ZenMux Status Bar",
+  "description": "Display ZenMux subscription usage and PAYG balance in VSCode status bar",
+  "version": "1.0.0",
+  "publisher": "zenmux",
+  "engines": {
+    "vscode": ">=1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.0",
+    "typescript": "^5.0.0"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "ZenMux Status Bar",
+      "properties": {
+        "zenmux.apiBaseUrl": {
+          "type": "string",
+          "default": "https://zenmux.ai",
+          "description": "API base URL for ZenMux services"
+        },
+        "zenmux.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Management API Key for authentication"
+        },
+        "zenmux.enableManualRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show manual refresh button in status bar"
+        },
+        "zenmux.showPaygBalance": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display PAYG balance in status bar"
+        },
+        "zenmux.showSubscriptionUsage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display subscription usage in status bar"
+        },
+        "zenmux.autoRefreshInterval": {
+          "type": "number",
+          "default": 60,
+          "description": "Auto refresh interval in seconds (0 or negative for manual only)"
+        },
+        "zenmux.statusBarAlignment": {
+          "type": "string",
+          "default": "right",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "description": "Status bar alignment position"
+        }
+      }
+    }
+  }
+}
