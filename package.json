@@ -9,6 +9,7 @@
         "url": "https://github.com/MalachiteN"
     },
   "publisher": "Malachite",
+  "repository": "https://github.com/MalachiteN/zenmux_statusbar",
   "engines": {
     "vscode": "^1.108.0"
   },
