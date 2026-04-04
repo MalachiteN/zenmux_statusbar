@@ -32,6 +32,16 @@
     "typescript": "^5.0.0"
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "zenmux_statusbar.openPaygPage",
+        "title": "Open PAYG Page"
+      },
+      {
+        "command": "zenmux_statusbar.openSubscriptionPage",
+        "title": "Open Subscription Page"
+      }
+    ],
     "configuration": {
       "title": "ZenMux Status Bar",
       "properties": {

@@ -141,7 +141,27 @@ export function activate(context: vscode.ExtensionContext): void {
 		}
 	);
 
-	context.subscriptions.push(configChangeDisposable);
+	// 注册打开 PAYG 页面命令
+	const openPaygPageDisposable = vscode.commands.registerCommand(
+		'zenmux_statusbar.openPaygPage',
+		() => {
+			vscode.env.openExternal(vscode.Uri.parse('https://zenmux.ai/platform/pay-as-you-go'));
+		}
+	);
+
+	// 注册打开 Subscription 页面命令
+	const openSubscriptionPageDisposable = vscode.commands.registerCommand(
+		'zenmux_statusbar.openSubscriptionPage',
+		() => {
+			vscode.env.openExternal(vscode.Uri.parse('https://zenmux.ai/platform/subscription'));
+		}
+	);
+
+	context.subscriptions.push(
+		configChangeDisposable,
+		openPaygPageDisposable,
+		openSubscriptionPageDisposable
+	);
 }
 
 /**

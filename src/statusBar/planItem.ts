@@ -24,6 +24,7 @@ class QuotaWindowItem {
     ) {
         this.windowType = windowType;
         this.item = vscode.window.createStatusBarItem(alignment, priority);
+        this.item.command = 'zenmux_statusbar.openSubscriptionPage';
         this.updateDisplay();
     }
 

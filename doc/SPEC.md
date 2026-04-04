@@ -83,6 +83,7 @@ GET https://zenmux.ai/api/v1/management/subscription/detail
 - **定点数**: 不足位数时右侧补零（如 `45.1` 显示为 `45.1000`）
 - **位置**: 刷新按钮右侧
 - **Hover 提示**: 显示余额明细（total/top_up/bonus，始终显示完整数值）
+- **点击行为**: 打开浏览器访问 https://zenmux.ai/platform/pay-as-you-go
 
 ### 3. 订阅用量 (Builder Plan)
 - **显示条件**: `zenmux_statusbar.showSubscriptionUsage === true`
@@ -91,6 +92,7 @@ GET https://zenmux.ai/api/v1/management/subscription/detail
 - **定点数**: 不足位数时右侧补零（如 `50%` 设为2位显示为 `50.00%`）
 - **位置**: 最右侧
 - **Hover 提示**: 显示详细用量数据（flows 数值、USD 数值等，始终显示完整数值）
+- **点击行为**: 打开浏览器访问 https://zenmux.ai/platform/subscription（5h 和 7d 两项均相同）
 
 这三项无论在左侧还是右侧都按序号顺序在代码中一个接一个地创建即可，无需专门花费代码保证其左右方向是否会在变向时颠倒。
 完全反序是可以接受的。

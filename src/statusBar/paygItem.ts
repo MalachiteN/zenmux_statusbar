@@ -19,6 +19,8 @@ export class PaygStatusBarItem {
             999
         );
         
+        this.item.command = 'zenmux_statusbar.openPaygPage';
+        
         this.model = new PaygBalanceModel();
         this.updateDisplay();
     }
