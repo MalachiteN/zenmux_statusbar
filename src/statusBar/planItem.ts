@@ -80,21 +80,23 @@ class QuotaWindowItem {
     private updateDisplay(): void {
         const windowLabel = this.windowType === '5h' ? '5h' : '7d';
         
-        // 获取颜色开关配置
+        // 获取配置
         const config = vscode.workspace.getConfiguration('zenmux_statusbar');
         const enableColors = config.get<boolean>('enableUsageColors', true);
+        const planDecimals = config.get<number>('planDecimals', 0);
         
         let text: string;
         let tooltip: string;
         let backgroundColor: vscode.ThemeColor | undefined;
 
         if (this.quotaData && enableColors) {
-            const percentage = Math.round(this.quotaData.usagePercentage * 100);
+            const percentage = (this.quotaData.usagePercentage * 100).toFixed(planDecimals);
+            const percentageNum = parseFloat(percentage);
             text = `${windowLabel}: ${percentage}%`;
-            backgroundColor = this.getBackgroundColor(percentage);
+            backgroundColor = this.getBackgroundColor(percentageNum);
             tooltip = this.formatTooltip(this.quotaData);
         } else if (this.quotaData) {
-            const percentage = Math.round(this.quotaData.usagePercentage * 100);
+            const percentage = (this.quotaData.usagePercentage * 100).toFixed(planDecimals);
             text = `${windowLabel}: ${percentage}%`;
             backgroundColor = undefined;
             tooltip = this.formatTooltip(this.quotaData);

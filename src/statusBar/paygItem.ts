@@ -4,7 +4,7 @@ import { PaygBalanceModel } from '../models/paygBalance';
 
 /**
  * PAYG 余额状态栏项
- * 格式: PAYG: $[余额] (4位小数)
+ * 格式: PAYG $[余额]
  * 显示条件: zenmux_statusbar.showPaygBalance === true
  */
 export class PaygStatusBarItem {
@@ -47,11 +47,12 @@ export class PaygStatusBarItem {
      * 更新显示内容
      */
     private updateDisplay(): void {
-        // 获取颜色开关配置
+        // 获取配置
         const config = vscode.workspace.getConfiguration('zenmux_statusbar');
         const enableColors = config.get<boolean>('enableUsageColors', true);
+        const paygDecimals = config.get<number>('paygDecimals', 4);
 
-        this.item.text = this.model.getStatusBarText();
+        this.item.text = this.getStatusBarText(paygDecimals);
         this.item.tooltip = this.getTooltip();
 
         // 根据配置和数据设置背景色
@@ -61,6 +62,21 @@ export class PaygStatusBarItem {
         } else {
             this.item.backgroundColor = undefined;
         }
+    }
+
+    /**
+     * 获取状态栏文本，根据 paygDecimals 配置格式化
+     */
+    private getStatusBarText(decimals: number): string {
+        if (!this.model.hasData()) {
+            const text = 'PAYG: $--';
+            return this.model.hasError() ? text + ' $(warning)' : text;
+        }
+
+        const data = this.model.getData()!;
+        const formattedBalance = data.totalCredits.toFixed(decimals);
+        const text = `PAYG: $${formattedBalance}`;
+        return this.model.hasError() ? text + ' $(warning)' : text;
     }
 
     /**

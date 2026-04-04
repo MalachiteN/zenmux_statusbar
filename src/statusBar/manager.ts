@@ -120,7 +120,9 @@ export class StatusBarManager {
             'zenmux_statusbar.statusBarAlignment',
             'zenmux_statusbar.autoRefreshInterval',
             'zenmux_statusbar.apiKey',
-            'zenmux_statusbar.apiBaseUrl'
+            'zenmux_statusbar.apiBaseUrl',
+            'zenmux_statusbar.paygDecimals',
+            'zenmux_statusbar.planDecimals'
         ];
 
         const isAffected = affectedKeys.some(key => event.affectsConfiguration(key));
@@ -131,6 +133,12 @@ export class StatusBarManager {
 
         // 更新显示状态
         this.updateVisibilityFromConfig();
+
+        // 如果小数位数配置变更，重新渲染数据
+        if (event.affectsConfiguration('zenmux_statusbar.paygDecimals') ||
+            event.affectsConfiguration('zenmux_statusbar.planDecimals')) {
+            this.refreshData();
+        }
 
         // 如果自动刷新间隔或 API 配置变更，重启定时器
         if (event.affectsConfiguration('zenmux_statusbar.autoRefreshInterval') ||

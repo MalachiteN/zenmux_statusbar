@@ -78,6 +78,20 @@
           "type": "boolean",
           "default": true,
           "description": "Enable color-coded background for usage and balance indicators"
+        },
+        "zenmux_statusbar.paygDecimals": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Number of decimal places for PAYG balance display in status bar"
+        },
+        "zenmux_statusbar.planDecimals": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Number of decimal places for Plan usage percentage display in status bar"
         }
       }
     }
