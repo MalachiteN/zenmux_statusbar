@@ -17,3 +17,12 @@ Provides some status bar items for Zenmux's usage and limitation info, such as P
 ![image](assets/Settings.png)
 
 All UI components could be set to visible or hidden seperately.
+
+## Quick Start
+
+```bash
+npm i
+npx vsce package
+```
+
+Then install the artifact in VS Code.
