@@ -1,5 +1,6 @@
 zenmux-doc/
 .mutsumi/
+.claude/
 out/
 node_modules/
 *.vsix

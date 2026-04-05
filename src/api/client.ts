@@ -10,6 +10,8 @@ import {
     RawPaygBalanceResponse,
     RawSubscriptionDetailResponse,
     QuotaWindow,
+    ModelInfo,
+    ModelListResponse,
 } from './types';
 
 /**
@@ -114,6 +116,81 @@ export class ZenMuxApiClient {
                 topUpCredits: raw.data.top_up_credits,
                 bonusCredits: raw.data.bonus_credits,
             };
+        } catch (error) {
+            if (error instanceof ApiClientError) {
+                throw error;
+            }
+            throw new ApiClientError(
+                error instanceof Error ? error.message : 'Unknown error'
+            );
+        }
+    }
+
+    /**
+     * 获取模型列表（无需鉴权）
+     */
+    async getModelList(): Promise<ModelInfo[]> {
+        const url = this.buildUrl('/api/v1/models');
+
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            });
+
+            if (!response.ok) {
+                throw new ApiClientError(
+                    `HTTP ${response.status}: ${response.statusText}`,
+                    response.status
+                );
+            }
+
+            const data = await response.json() as ModelListResponse;
+            return data.data;
+        } catch (error) {
+            if (error instanceof ApiClientError) {
+                throw error;
+            }
+            throw new ApiClientError(
+                error instanceof Error ? error.message : 'Unknown error'
+            );
+        }
+    }
+
+    /**
+     * 发送触发请求到指定模型（用于启动5h窗口计时）
+     * 使用订阅制 API Key 而非 Management API Key
+     */
+    async sendTriggerRequest(modelId: string, subscriptionApiKey: string): Promise<void> {
+        if (!subscriptionApiKey) {
+            throw new ApiClientError('Subscription API Key not configured');
+        }
+
+        const url = this.buildUrl('/api/v1/chat/completions');
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${subscriptionApiKey}`,
+                },
+                body: JSON.stringify({
+                    model: modelId,
+                    messages: [{ role: 'user', content: 'hi' }],
+                    max_tokens: 1,
+                }),
+            });
+
+            if (!response.ok) {
+                throw new ApiClientError(
+                    `HTTP ${response.status}: ${response.statusText}`,
+                    response.status
+                );
+            }
+
+            // 不需要处理响应内容，只需确保请求成功
+            await response.json();
         } catch (error) {
             if (error instanceof ApiClientError) {
                 throw error;

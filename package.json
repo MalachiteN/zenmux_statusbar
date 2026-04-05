@@ -4,10 +4,10 @@
   "description": "Display ZenMux subscription usage and PAYG balance in VSCode status bar",
   "version": "1.0.0",
   "author": {
-        "name": "Malachite",
-        "email": "malachiten@outlook.com",
-        "url": "https://github.com/MalachiteN"
-    },
+    "name": "Malachite",
+    "email": "malachiten@outlook.com",
+    "url": "https://github.com/MalachiteN"
+  },
   "publisher": "Malachite",
   "repository": "https://github.com/MalachiteN/zenmux_statusbar",
   "engines": {
@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@types/vscode": "^1.108.0",
+    "@vscode/vsce": "^3.7.1",
     "typescript": "^5.0.0"
   },
   "contributes": {
@@ -40,6 +41,14 @@
       {
         "command": "zenmux_statusbar.openSubscriptionPage",
         "title": "Open Subscription Page"
+      },
+      {
+        "command": "zenmux_statusbar.triggerWindow",
+        "title": "ZenMux: Trigger 5h Window"
+      },
+      {
+        "command": "zenmux_statusbar.selectFreeModel",
+        "title": "ZenMux: Select Free Model"
       }
     ],
     "configuration": {
@@ -55,10 +64,25 @@
           "default": "",
           "description": "Management API Key for authentication"
         },
+        "zenmux_statusbar.subscriptionApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Subscription API Key (sk-ss-v1-*) for triggering 5h window"
+        },
         "zenmux_statusbar.enableManualRefresh": {
           "type": "boolean",
           "default": true,
           "description": "Show manual refresh button in status bar"
+        },
+        "zenmux_statusbar.enableTriggerButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show trigger button to start 5h window countdown"
+        },
+        "zenmux_statusbar.triggerModelId": {
+          "type": "string",
+          "default": "",
+          "description": "Model ID for triggering 5h window (use command 'ZenMux: Select Free Model' to set)"
         },
         "zenmux_statusbar.showPaygBalance": {
           "type": "boolean",

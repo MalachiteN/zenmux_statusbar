@@ -15,6 +15,7 @@ function getConfiguration(): {
 	autoRefreshInterval: number;
 	statusBarAlignment: vscode.StatusBarAlignment;
 	enableManualRefresh: boolean;
+	enableTriggerButton: boolean;
 	showPaygBalance: boolean;
 	showSubscriptionUsage: boolean;
 } {
@@ -31,6 +32,7 @@ function getConfiguration(): {
 		autoRefreshInterval: config.get<number>('autoRefreshInterval', 60),
 		statusBarAlignment,
 		enableManualRefresh: config.get<boolean>('enableManualRefresh', true),
+		enableTriggerButton: config.get<boolean>('enableTriggerButton', true),
 		showPaygBalance: config.get<boolean>('showPaygBalance', true),
 		showSubscriptionUsage: config.get<boolean>('showSubscriptionUsage', true),
 	};
@@ -80,6 +82,7 @@ async function initializeExtension(context: vscode.ExtensionContext): Promise<vo
 			undefined,
 			config.statusBarAlignment,
 			config.enableManualRefresh,
+			config.enableTriggerButton,
 			config.showPaygBalance,
 			config.showSubscriptionUsage
 		);
@@ -95,6 +98,7 @@ async function initializeExtension(context: vscode.ExtensionContext): Promise<vo
 		apiClient,
 		config.statusBarAlignment,
 		config.enableManualRefresh,
+		config.enableTriggerButton,
 		config.showPaygBalance,
 		config.showSubscriptionUsage
 	);
@@ -157,10 +161,21 @@ export function activate(context: vscode.ExtensionContext): void {
 		}
 	);
 
+	// 注册选择免费模型命令
+	const selectFreeModelDisposable = vscode.commands.registerCommand(
+		'zenmux_statusbar.selectFreeModel',
+		async () => {
+			if (statusBarManager) {
+				await statusBarManager.selectFreeModel();
+			}
+		}
+	);
+
 	context.subscriptions.push(
 		configChangeDisposable,
 		openPaygPageDisposable,
-		openSubscriptionPageDisposable
+		openSubscriptionPageDisposable,
+		selectFreeModelDisposable
 	);
 }
 
