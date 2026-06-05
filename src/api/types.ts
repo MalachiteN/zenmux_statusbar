@@ -95,3 +95,38 @@ export interface RawSubscriptionDetailResponse {
         };
     };
 }
+
+/**
+ * 模型定价配置项
+ */
+export interface PricingItem {
+    value: number;
+    unit: string;
+    currency: string;
+}
+
+/**
+ * 模型信息
+ */
+export interface ModelInfo {
+    /** 模型ID，如 "deepseek/deepseek-chat" */
+    id: string;
+    /** 显示名称 */
+    display_name: string;
+    /** 生产商 */
+    owned_by: string;
+    /** 定价信息 */
+    pricings: {
+        prompt?: PricingItem[];
+        completion?: PricingItem[];
+        [key: string]: PricingItem[] | undefined;
+    };
+}
+
+/**
+ * 模型列表响应
+ */
+export interface ModelListResponse {
+    object: string;
+    data: ModelInfo[];
+}
